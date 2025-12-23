@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление машины</title>
+</head>
+<body>
+    <h2 style="text-align:left">Добавить машину</h2>
+    <br />
+    <form method="post" th:action="@{/cars/add}" th:object="${nw_car}">
+        <p>
+            <label>ID Car</label>
+            <input type="text" name="id_car" th:field="*{id}" />
+        </p>
+        <p>
+            <label>Brand</label>
+            <input type="text" name="brand_car" th:field="*{brand}" />
+        </p>
+        <p>
+            <label>Model</label>
+            <input type="text" name="model_car" th:field="*{model}" />
+        </p>
+        <p>
+            <label>Year</label>
+            <input type="text" name="year_car" th:field="*{year}" />
+        </p>
+        <p><button type="submit">Добавить</button></p>
+    </form>
+
+    <p><a th:href="@{/cars}">Вернуться к списку</a></p>
+
+</body>
+</html>
