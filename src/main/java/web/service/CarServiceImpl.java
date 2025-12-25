@@ -25,11 +25,17 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
-    public List<Car> getCars(int countCar) {
-        if (countCar >= cars.size()) {
-            return cars;
+    public List<Car> getCars(String countCar) {
+       int count = 0;
+       try {
+           count = Integer.parseInt(countCar);
+       } catch (NumberFormatException e) {
+           count = cars.size();
+       }
+       if (count >= cars.size() || count <= 0) {
+           count = cars.size();
         }
-        return cars.subList(0, countCar);
+        return cars.subList(0, count);
     }
 
     @Override
